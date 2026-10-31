@@ -469,5 +469,7 @@ class App extends BaseConfig
     | DO NOT CHANGE THIS UNLESS YOU FULLY UNDERSTAND THE REPERCUSSIONS!!
     |
     */
-    public string $permittedURIChars = 'a-z 0-9~%.:_\-';
+    // \p{L} and \p{N}: letters and digits of any language, for the old member links with accented names
+    // (e.g. /user/5052-luiz-gonçalves).
+    public string $permittedURIChars = 'a-z 0-9~%.:_\-\p{L}\p{N}';
 }
