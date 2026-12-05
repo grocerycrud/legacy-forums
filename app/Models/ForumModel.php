@@ -72,6 +72,8 @@ class ForumModel extends Model
         $offset = ($page - 1) * $perPage;
 
         $output = $this->db->table('fm_topics')
+            ->select('fm_topics.*, fm_profile_portal.*, ' . TopicModel::PROFILE_SEO_COLUMNS . ', '
+                . MemberModel::gravatarHashColumn('fm_topics.last_poster_id'), false)
             ->where('forum_id', $forumId)
             ->orderBy('pinned', 'DESC')
             ->orderBy('last_post', 'DESC')

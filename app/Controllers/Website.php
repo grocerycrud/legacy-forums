@@ -3,6 +3,7 @@
 namespace App\Controllers;
 
 use App\Models\ForumModel;
+use App\Models\MemberModel;
 use App\Models\PostModel;
 use App\Models\TopicModel;
 
@@ -102,6 +103,38 @@ class Website extends BaseController
             'paginationData' => $paginationData,
             'canonicalUrl' => $canonicalUrl,
             'metaDescription' => $forumModel->getDescriptionText($forum)
+        ]);
+    }
+
+    public function user($slug)
+    {
+        if (!preg_match('/^[0-9]+-[0-9a-z-]+$/', $slug)) {
+            throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound();
+        }
+
+        $this->_pageCache();
+
+        $memberId = explode('-', $slug)[0];
+
+        $memberModel = new MemberModel();
+        $member = $memberModel->getMemberById($memberId);
+
+        if ($member === null) {
+            throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound();
+        }
+
+        $slug = $this->_canonicalSlug($memberId, $member['members_seo_name'], $slug);
+        $topics = $memberModel->getTopicsStartedBy($memberId);
+        $name = html_entity_decode($member['display_name'], ENT_QUOTES | ENT_HTML5, 'UTF-8');
+
+        return view('user', [
+            'member' => $member,
+            'topics' => $topics,
+            'canonicalUrl' => 'user/' . $slug,
+            'metaDescription' => $name . ' is a member of the grocery CRUD forum since '
+                . date('d F Y', (int)$member['joined']) . ', with '
+                . number_format((int)$member['posts']) . ' posts and '
+                . number_format(count($topics)) . ' topics started.',
         ]);
     }
 

@@ -46,10 +46,20 @@ class TopicModel extends Model
         'topic_answered_pid'
     ];
 
+    /**
+     * The SEO names to link the starter and the last poster to their profile
+     * pages, or '' for a member without posts: a few topics still name a
+     * member whose posts are gone, and that member has no profile page.
+     */
+    const PROFILE_SEO_COLUMNS = "IF(EXISTS(SELECT 1 FROM fm_posts sp WHERE sp.author_id = fm_topics.starter_id), fm_topics.seo_first_name, '') AS starter_profile_seo,
+        IF(EXISTS(SELECT 1 FROM fm_posts lp WHERE lp.author_id = fm_topics.last_poster_id), fm_topics.seo_last_name, '') AS last_poster_profile_seo";
+
     public function getTopicByTid($id)
     {
         $output =
-            $this->where('tid', $id)
+            $this->select('fm_topics.*, fm_profile_portal.*, ' . self::PROFILE_SEO_COLUMNS . ', '
+                    . MemberModel::gravatarHashColumn('fm_topics.starter_id'), false)
+                ->where('tid', $id)
                 ->join('fm_profile_portal', 'fm_profile_portal.pp_member_id = fm_topics.starter_id')
                 ->first();
         if ($output) {

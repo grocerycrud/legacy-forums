@@ -216,9 +216,14 @@ class PostModel extends Model
         $offset = ($page - 1) * $perPage;
 
         $output = $this->db->table('fm_posts')
+            // Only the SEO name from fm_members, for the link to the author's
+            // profile: that table also holds e-mail addresses and passwords.
+            ->select('fm_posts.*, fm_profile_portal.*, fm_members.members_seo_name, '
+                . MemberModel::gravatarHashColumn('fm_posts.author_id'), false)
             ->where('topic_id', $topicId)
             ->orderBy('post_date', 'ASC')
             ->join('fm_profile_portal', 'fm_profile_portal.pp_member_id = fm_posts.author_id')
+            ->join('fm_members', 'fm_members.member_id = fm_posts.author_id', 'left')
             ->limit($perPage, $offset)
             ->get()
             ->getResult();

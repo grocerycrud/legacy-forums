@@ -852,7 +852,7 @@
                                 </h4>
                                 <br/>
                                 <span class='desc lighter blend_links'>
-                                    Started by <span class="fn name"><span itemprop="name"><?php echo $topic->starter_name; ?></span></span>,
+                                    Started by <span class="fn name"><span itemprop="name"><?php echo member_link($topic->starter_id, $topic->starter_profile_seo, $topic->starter_name); ?></span></span>,
                                     <span itemprop="dateCreated"><?php echo $topic->start_date; ?></span>
 		                        </span>
 
@@ -874,22 +874,27 @@
                             </td>
                             <td class="col_f_post">
 
+                                <?php $lastPosterPath = \App\Models\MemberModel::profilePath($topic->last_poster_id, $topic->last_poster_profile_seo); ?>
+                                <?php if ($lastPosterPath !== null) { ?>
+                                <a href="<?php echo esc($lastPosterPath); ?>" title="View Profile" class="ipsUserPhotoLink left">
+                                <?php } else { ?>
                                 <span class="ipsUserPhotoLink left">
+                                <?php } ?>
                                     <?php if ($topic->pp_thumb_photo) {
                                         if (strstr($topic->pp_thumb_photo, 'http')) { ?>
-                                            <img src="<?php echo $topic->pp_thumb_photo; ?>" alt="profile picture" class="ipsUserPhoto ipsUserPhoto_mini">
+                                            <img src="<?php echo $topic->pp_thumb_photo; ?>" alt="profile picture" class="ipsUserPhoto ipsUserPhoto_mini" onerror="this.onerror=null;this.src='/public/style_images/master/profile/default_large.png';">
                                         <?php
                                         } else { ?>
-                                            <img src="/uploads/<?php echo $topic->pp_thumb_photo; ?>" alt="profile picture" class="ipsUserPhoto ipsUserPhoto_mini">
+                                            <img src="/uploads/<?php echo $topic->pp_thumb_photo; ?>" alt="profile picture" class="ipsUserPhoto ipsUserPhoto_mini" onerror="this.onerror=null;this.src='/public/style_images/master/profile/default_large.png';">
                                     <?php
                                         }
                                     } else { ?>
-                                        <img src="/public/style_images/master/profile/default_large.png" alt="profile picture" class="ipsUserPhoto ipsUserPhoto_mini">
+                                        <img src="<?php echo esc(gravatar_url($topic->gravatar_hash)); ?>" alt="profile picture" class="ipsUserPhoto ipsUserPhoto_mini" onerror="this.onerror=null;this.src='/public/style_images/master/profile/default_large.png';">
                                     <?php } ?>
-                                </span>
+                                <?php echo $lastPosterPath !== null ? '</a>' : '</span>'; ?>
 
                                 <ul class="last_post ipsType_small">
-                                    <li><em><span class="fn name  ___hover___member _hoversetup" title="" id="anonymous_element_6"><span itemprop="name"><?php echo $topic->last_poster_name; ?></span></em></li>
+                                    <li><em><span class="fn name  ___hover___member _hoversetup" title="" id="anonymous_element_6"><span itemprop="name"><?php echo member_link($topic->last_poster_id, $topic->last_poster_profile_seo, $topic->last_poster_name); ?></span></em></li>
                                     <li>
                                             <?php echo $topic->last_post; ?>
                                     </li>

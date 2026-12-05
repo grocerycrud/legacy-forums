@@ -453,7 +453,7 @@
 
                 <h1 itemprop="headline" class='ipsType_pagetitle'><?php echo ipb_text($topic["title"]); ?></h1>
                 <div class='desc lighter blend_links'>
-                    Started by <span itemprop="author"><?php echo $topic['starter_name']; ?></span>, <?php echo $topic['start_date']; ?>
+                    Started by <span itemprop="author"><?php echo member_link($topic['starter_id'], $topic['starter_profile_seo'], $topic['starter_name']); ?></span>, <?php echo $topic['start_date']; ?>
                     <time itemprop="datePublished" datetime="<?php echo $topic['start_date_raw']; ?>"></time>
                 </div>
 
@@ -489,7 +489,7 @@
                                 <h3 class='row2'>
 			
 
-                                    <span itemprop="creator name" class="author vcard"><span class="fn name "><span itemprop="author"><?php echo $post->author_name; ?></span></span></span>
+                                    <span itemprop="creator name" class="author vcard"><span class="fn name "><span itemprop="author"><?php echo member_link($post->author_id, $post->members_seo_name, $post->author_name); ?></span></span></span>
 
 
                                 </h3>
@@ -498,19 +498,24 @@
                                         <span class='hide' itemprop="name"><?php echo $post->author_name; ?></span>
                                         <ul class='basic_info'>
                                             <li class='avatar'>
+                                                <?php $profilePath = \App\Models\MemberModel::profilePath($post->author_id, $post->members_seo_name); ?>
+                                                <?php if ($profilePath !== null) { ?>
+                                                <a href="<?php echo esc($profilePath); ?>" title="View Profile" class="ipsUserPhotoLink">
+                                                <?php } else { ?>
                                                 <span class="ipsUserPhotoLink">
+                                                <?php } ?>
                                                 <?php if ($post->pp_thumb_photo) {
                                                     if (strstr($post->pp_thumb_photo, 'http')) { ?>
-                                                        <img src="<?php echo $post->pp_thumb_photo; ?>" alt="profile picture" class="ipsUserPhoto ipsUserPhoto_large">
+                                                        <img src="<?php echo $post->pp_thumb_photo; ?>" alt="profile picture" class="ipsUserPhoto ipsUserPhoto_large" onerror="this.onerror=null;this.src='/public/style_images/master/profile/default_large.png';">
                                                         <?php
                                                     } else { ?>
-                                                        <img src="/uploads/<?php echo $post->pp_thumb_photo; ?>" alt="profile picture" class="ipsUserPhoto ipsUserPhoto_large">
+                                                        <img src="/uploads/<?php echo $post->pp_thumb_photo; ?>" alt="profile picture" class="ipsUserPhoto ipsUserPhoto_large" onerror="this.onerror=null;this.src='/public/style_images/master/profile/default_large.png';">
                                                         <?php
                                                     }
                                                 } else { ?>
-                                                    <img src="/public/style_images/master/profile/default_large.png" alt="profile picture" class="ipsUserPhoto ipsUserPhoto_large">
+                                                    <img src="<?php echo esc(gravatar_url($post->gravatar_hash)); ?>" alt="profile picture" class="ipsUserPhoto ipsUserPhoto_large" onerror="this.onerror=null;this.src='/public/style_images/master/profile/default_large.png';">
                                                 <?php } ?>
-                                            </span>
+                                            <?php echo $profilePath !== null ? '</a>' : '</span>'; ?>
 
                                             </li>
                                             <li class='group_title'>

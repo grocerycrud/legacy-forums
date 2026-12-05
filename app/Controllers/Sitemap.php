@@ -5,6 +5,7 @@ namespace App\Controllers;
 use CodeIgniter\Controller;
 use App\Models\TopicModel;
 use App\Models\ForumModel;
+use App\Models\MemberModel;
 use App\Models\PostModel;
 
 class Sitemap extends Controller
@@ -17,7 +18,7 @@ class Sitemap extends Controller
 
         $sitemapUrls[] = $host . "/";
 
-        $sitemapTypes = ['forums', 'topics'];
+        $sitemapTypes = ['forums', 'topics', 'users'];
 
         $forumModel = new ForumModel();
         $topicModel = new TopicModel();
@@ -72,6 +73,20 @@ class Sitemap extends Controller
                         for ($i = 2; $i <= $pages; $i++) {
                             $sitemapUrls[] = $host . '/topic/' . $topic['tid'] . '-' . $topic['title_seo'] . '/page-' . $i;
                         }
+                    }
+                }
+            }
+
+            if ($type === 'users') {
+                $memberModel = new MemberModel();
+
+                foreach ($memberModel->getAllWithPosts() as $member) {
+                    // Members whose SEO name is percent-encoded would get a 404, so
+                    // like the topics above they are left out for now.
+                    $path = MemberModel::profilePath($member['member_id'], $member['members_seo_name']);
+
+                    if ($path !== null) {
+                        $sitemapUrls[] = $host . $path;
                     }
                 }
             }

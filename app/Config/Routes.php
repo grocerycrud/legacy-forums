@@ -40,6 +40,7 @@ $routes->match($verbs, '/topic/(:segment)', 'Website::topic/$1');
 $routes->match($verbs, '/topic/(:segment)/(:segment)', 'Website::topic/$1/$2');
 $routes->match($verbs, '/forum/(:segment)', 'Website::forum/$1');
 $routes->match($verbs, '/forum/(:segment)/(:segment)', 'Website::forum/$1/$2');
+$routes->match($verbs, '/user/(:segment)', 'Website::user/$1');
 $routes->match($verbs, '/attachment/(:num)', 'Attachment::download/$1');
 
 // Redirects
@@ -47,7 +48,6 @@ $routes->match($verbs, '/best-content', 'Redirects::redirect_to_home_page');
 $routes->match($verbs, '/some/edit/link/(:segment)', 'Redirects::redirect_to_home_page');
 $routes->match($verbs, '/tags/(:segment)/(:segment)', 'Redirects::redirect_to_home_page');
 $routes->match($verbs, '/tags/(:segment)', 'Redirects::redirect_to_home_page');
-$routes->match($verbs, '/user/(:segment)', 'Redirects::redirect_to_home_page');
 
 $routes->cli('sitemap/generate', 'Sitemap::generate');
 

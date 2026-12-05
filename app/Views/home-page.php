@@ -744,7 +744,7 @@
                                         </td>
                                         <td class='col_c_post'>
 
-                                            <a href='/user/2875-dwdc/' class='ipsUserPhotoLink left'>
+                                            <a href='/user/2875-dwdc' title='View Profile' class='ipsUserPhotoLink left'>
 
                                                 <img
                                                     src='https://secure.gravatar.com/avatar/3e5f09970499d7751938a6cb9f42d695?s=100&amp;d=https%3A%2F%2Fforums.grocerycrud.com%2Fpublic%2Fstyle_images%2Fmaster%2Fprofile%2Fdefault_large.png'
@@ -761,8 +761,7 @@
                                                         Message on add...</a>
                                                 </li>
 
-                                                <li>By dwdc
-                                                </li>
+                                                <li>By <a href='/user/2875-dwdc' title='View Profile'>dwdc</a></li>
 
 
                                                 <li class='desc lighter blend_links'><a
@@ -800,7 +799,7 @@
                                         </td>
                                         <td class='col_c_post'>
 
-                                            <a href='/user/7789-joeybing/' class='ipsUserPhotoLink left'>
+                                            <a href='/user/7789-joeybing' title='View Profile' class='ipsUserPhotoLink left'>
 
                                                 <img
                                                     src='https://secure.gravatar.com/avatar/0a67f77001ecb7fc0a20bde6af80ceba?s=100&amp;d=https%3A%2F%2Fforums.grocerycrud.com%2Fpublic%2Fstyle_images%2Fmaster%2Fprofile%2Fdefault_large.png'
@@ -817,9 +816,7 @@
                                                         Are there any i...</a>
                                                 </li>
 
-                                                <li>By
-                                                    joeybing
-                                                </li>
+                                                <li>By <a href='/user/7789-joeybing' title='View Profile'>joeybing</a></li>
 
 
                                                 <li class='desc lighter blend_links'><a
@@ -878,7 +875,7 @@
                                         </td>
                                         <td class='col_c_post'>
 
-                                            <a href='/user/6010-daniilmedved/' class='ipsUserPhotoLink left'>
+                                            <a href='/user/6010-daniilmedved' title='View Profile' class='ipsUserPhotoLink left'>
 
                                                 <img
                                                     src='https://secure.gravatar.com/avatar/428190ece2c80a4351ac4b52cd999ea7?s=100&amp;d=https%3A%2F%2Fforums.grocerycrud.com%2Fpublic%2Fstyle_images%2Fmaster%2Fprofile%2Fdefault_large.png'
@@ -895,7 +892,7 @@
                                                         extra data on a...</a>
                                                 </li>
 
-                                                <li>By daniilmedved</li>
+                                                <li>By <a href='/user/6010-daniilmedved' title='View Profile'>daniilmedved</a></li>
 
 
                                                 <li class='desc lighter blend_links'><a
@@ -933,7 +930,7 @@
                                         </td>
                                         <td class='col_c_post'>
 
-                                            <a href='/user/7183-dmanolias/' class='ipsUserPhotoLink left'>
+                                            <a href='/user/7183-dmanolias' title='View Profile' class='ipsUserPhotoLink left'>
 
                                                 <img
                                                     src='https://secure.gravatar.com/avatar/77e783326660723929f626400fc8ac2c?s=100&amp;d=https%3A%2F%2Fforums.grocerycrud.com%2Fpublic%2Fstyle_images%2Fmaster%2Fprofile%2Fdefault_large.png'
@@ -950,7 +947,7 @@
                                                         set_relation and...</a>
                                                 </li>
 
-                                                <li>By dmanolias</li>
+                                                <li>By <a href='/user/7183-dmanolias' title='View Profile'>dmanolias</a></li>
 
 
                                                 <li class='desc lighter blend_links'><a
