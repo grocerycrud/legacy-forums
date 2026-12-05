@@ -12,6 +12,7 @@ database tables directly and never writes to them.
 
 - Live: `https://forums.grocerycrud.com`
 - Local: `http://local.forums.grocerycrud.com/`
+- Deploying to production: see [AGENTS.md](AGENTS.md)
 
 ## Stack
 
